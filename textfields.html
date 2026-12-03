@@ -1560,6 +1560,7 @@
       color: var(--on-var);
     }
     .folder-row[aria-pressed="true"] .folder-check { opacity: 1; }
+    html:not([data-platform="ios"]) .appbar.row .icon-btn[data-picker-confirm] { display: none; }
     .phone.product-phone {
       width: 412px;
       min-width: 412px;
@@ -1620,6 +1621,23 @@
     .appbar.row .icon-btn:hover::before,
     .appbar.row .icon-btn:active::before {
       background: var(--container-pressed);
+    }
+    html:not([data-platform="ios"]) .appbar.row .icon-btn.is-filled {
+      margin-right: 8px;
+      color: var(--surface);
+      isolation: isolate;
+    }
+    html:not([data-platform="ios"]) .appbar.row .icon-btn.is-filled::before {
+      z-index: -1;
+      background: var(--on);
+    }
+    html:not([data-platform="ios"]) .appbar.row .icon-btn.is-filled:hover::before {
+      background: var(--on);
+      box-shadow: inset 0 0 0 20px color-mix(in srgb, var(--surface) 8%, transparent);
+    }
+    html:not([data-platform="ios"]) .appbar.row .icon-btn.is-filled:active::before {
+      background: var(--on);
+      box-shadow: inset 0 0 0 20px color-mix(in srgb, var(--surface) 12%, transparent);
     }
     .appbar.large {
       display: flex;
@@ -2597,7 +2615,7 @@
         <div class="phone-screen" data-screen="playground" hidden>
           <div class="status"><span class="status-time">9:41</span><span class="status-icons" aria-hidden="true"><span class="material-symbols-outlined">wifi</span><span class="material-symbols-outlined">signal_cellular_alt</span><span class="status-battery"></span></span></div>
           <div class="appbar row">
-            <button type="button" class="icon-btn material-symbols-outlined" data-go="hub" aria-label="Back">arrow_back</button>
+            <button type="button" class="icon-btn material-symbols-outlined" data-go="hub" data-ios-icon="arrow_back" aria-label="Close">close</button>
             <h2>Playground</h2>
           </div>
           <form class="form" id="playground" novalidate>
@@ -2681,9 +2699,9 @@
         <div class="phone-screen" data-screen="upravit" hidden>
           <div class="status"><span class="status-time">9:41</span><span class="status-icons" aria-hidden="true"><span class="material-symbols-outlined">wifi</span><span class="material-symbols-outlined">signal_cellular_alt</span><span class="status-battery"></span></span></div>
           <div class="appbar row">
-            <button type="button" class="icon-btn material-symbols-outlined" data-go="hub" aria-label="Back">arrow_back</button>
+            <button type="button" class="icon-btn material-symbols-outlined" data-go="hub" data-ios-icon="arrow_back" aria-label="Close">close</button>
             <h2>Upravit</h2>
-            <button type="button" class="icon-btn material-symbols-outlined" data-submit data-ios-label="Uložit" aria-label="Uložit">check</button>
+            <button type="button" class="icon-btn is-filled material-symbols-outlined" data-submit data-ios-label="Uložit" aria-label="Uložit">check</button>
           </div>
           <form class="form" novalidate>
             <div class="tf outlined" data-live>
@@ -2722,9 +2740,9 @@
         <div class="phone-screen" data-screen="slozka" hidden>
           <div class="status"><span class="status-time">9:41</span><span class="status-icons" aria-hidden="true"><span class="material-symbols-outlined">wifi</span><span class="material-symbols-outlined">signal_cellular_alt</span><span class="status-battery"></span></span></div>
           <div class="appbar row">
-            <button type="button" class="icon-btn material-symbols-outlined" data-go="hub" aria-label="Back">arrow_back</button>
+            <button type="button" class="icon-btn material-symbols-outlined" data-go="hub" data-ios-icon="arrow_back" aria-label="Close">close</button>
             <h2>Vytvořit složku</h2>
-            <button type="button" class="icon-btn material-symbols-outlined" data-submit data-ios-label="Uložit" aria-label="Uložit">check</button>
+            <button type="button" class="icon-btn is-filled material-symbols-outlined" data-submit data-ios-label="Uložit" aria-label="Uložit">check</button>
           </div>
           <form class="form">
             <div class="tf outlined" data-live>
@@ -2753,7 +2771,7 @@
         <div class="phone-screen" data-screen="hesla" hidden>
           <div class="status"><span class="status-time">9:41</span><span class="status-icons" aria-hidden="true"><span class="material-symbols-outlined">wifi</span><span class="material-symbols-outlined">signal_cellular_alt</span><span class="status-battery"></span></span></div>
           <div class="appbar row">
-            <button type="button" class="icon-btn material-symbols-outlined" data-go="hub" aria-label="Back">arrow_back</button>
+            <button type="button" class="icon-btn material-symbols-outlined" data-go="hub" data-ios-icon="arrow_back" aria-label="Close">close</button>
             <h2>Autobazar AAA AUTO</h2>
             <span class="material-symbols-outlined" aria-hidden="true">delete</span>
           </div>
@@ -2781,7 +2799,7 @@
         <div class="phone-screen" data-screen="nazor" hidden>
           <div class="status"><span class="status-time">9:41</span><span class="status-icons" aria-hidden="true"><span class="material-symbols-outlined">wifi</span><span class="material-symbols-outlined">signal_cellular_alt</span><span class="status-battery"></span></span></div>
           <div class="appbar row">
-            <button type="button" class="icon-btn material-symbols-outlined" data-go="hub" aria-label="Back">arrow_back</button>
+            <button type="button" class="icon-btn material-symbols-outlined" data-go="hub" data-ios-icon="arrow_back" aria-label="Close">close</button>
             <h2>Váš názor</h2>
           </div>
           <form class="form" novalidate>
@@ -2834,9 +2852,9 @@
         <div class="phone-screen" data-screen="vybrat" hidden>
           <div class="status"><span class="status-time">9:41</span><span class="status-icons" aria-hidden="true"><span class="material-symbols-outlined">wifi</span><span class="material-symbols-outlined">signal_cellular_alt</span><span class="status-battery"></span></span></div>
           <div class="appbar row">
-            <button type="button" class="icon-btn material-symbols-outlined" data-picker-back aria-label="Back">arrow_back</button>
-            <h2>Choose folder</h2>
-            <button type="button" class="icon-btn material-symbols-outlined" data-picker-back data-ios-label="Hotovo" aria-label="Confirm">check</button>
+            <button type="button" class="icon-btn material-symbols-outlined" data-picker-back data-ios-icon="arrow_back" aria-label="Close">close</button>
+            <h2>Vybrat složku</h2>
+            <button type="button" class="icon-btn is-filled material-symbols-outlined" data-picker-back data-picker-confirm data-ios-label="Hotovo" aria-label="Confirm">check</button>
           </div>
           <div class="folder-list" id="folder-list">
             <button type="button" class="folder-row" style="--lvl:0" data-folder="Oblíbené"><span class="material-symbols-outlined" aria-hidden="true">folder</span><span class="folder-name">Oblíbené</span><span class="material-symbols-outlined folder-check" aria-hidden="true">check</span></button>
@@ -4242,7 +4260,9 @@
           if (tf) syncValue(tf);
           enterTryIfDemo();
         }
-        showScreen(pickerReturn, "back", { skipFill: true });
+        if (document.documentElement.dataset.platform === "ios") {
+          showScreen(pickerReturn, "back", { skipFill: true });
+        }
       });
     });
     fillBtns().forEach((b) => {
@@ -4624,7 +4644,7 @@
     function paintSymbol(el) {
       if (!el || el.closest(".status") || el.dataset.iosLabel) return;
       const name = el.dataset.androidIcon;
-      const svg = IOS_SYMBOLS[name];
+      const svg = IOS_SYMBOLS[el.dataset.iosIcon || name];
       if (!svg) return;
       const ios = document.documentElement.dataset.platform === "ios";
       if (ios) {
@@ -4662,7 +4682,7 @@
       document.querySelectorAll("#proto .material-symbols-outlined, #proto .ios-symbol-host, .spec-ios .material-symbols-outlined, .spec-ios .ios-symbol-host").forEach((el) => {
         if (!el.dataset.androidIcon) {
           const name = (el.textContent || "").trim();
-          if (IOS_SYMBOLS[name]) el.dataset.androidIcon = name;
+          if (IOS_SYMBOLS[name] || el.dataset.iosIcon) el.dataset.androidIcon = name;
         }
         paintSymbol(el);
       });
